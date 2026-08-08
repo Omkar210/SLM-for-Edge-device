@@ -1,0 +1,7 @@
+torch>=2.0.0
+torchvision
+torchaudio
+pytorch-crf==0.7.2
+seqeval==1.2.2
+scikit-learn
+numpy

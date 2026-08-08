@@ -1,0 +1,108 @@
+================================================================================
+          COMPREHENSIVE NLU MODEL EVALUATION SUITE RESULTS
+================================================================================
+Model File: d:\CDAC\Major Project\Shee\slm-command-understanding\models\model.pt (7.10 MB)
+Vocab File: d:\CDAC\Major Project\Shee\slm-command-understanding\models\vocab.json (358.19 KB)
+Test Set Size: 1449 examples
+Device Used: CPU
+
+1. INTENT CLASSIFICATION METRICS
+--------------------------------------------------------------------------------
+Overall Intent Accuracy : 98.34% (0.9834)
+Macro Precision         : 98.36%
+Macro Recall            : 98.34%
+Macro F1-Score          : 98.34%
+Weighted F1-Score       : 98.34%
+
+Per-Class Intent Classification Report:
+                      precision    recall  f1-score   support
+
+       AddToPlaylist     0.9951    0.9902    0.9926       204
+      BookRestaurant     0.9905    1.0000    0.9952       208
+          GetWeather     1.0000    0.9857    0.9928       210
+           PlayMusic     0.9630    0.9905    0.9765       210
+            RateBook     1.0000    1.0000    1.0000       205
+  SearchCreativeWork     0.9517    0.9563    0.9540       206
+SearchScreeningEvent     0.9851    0.9612    0.9730       206
+
+            accuracy                         0.9834      1449
+           macro avg     0.9836    0.9834    0.9834      1449
+        weighted avg     0.9836    0.9834    0.9834      1449
+
+Intent Confusion Matrix (Rows=True, Cols=Pred):
+[[202,   0,   0,   1,   0,   1,   0],
+ [  0, 208,   0,   0,   0,   0,   0],
+ [  0,   2, 207,   0,   0,   0,   1],
+ [  1,   0,   0, 208,   0,   1,   0],
+ [  0,   0,   0,   0, 205,   0,   0],
+ [  0,   0,   0,   7,   0, 197,   2],
+ [  0,   0,   0,   0,   0,   8, 198]]
+
+2. SLOT FILLING (SEQUENCE LABELING) METRICS
+--------------------------------------------------------------------------------
+Span-Level Precision    : 92.73% (0.9273)
+Span-Level Recall       : 93.73% (0.9373)
+Span-Level F1-Score     : 93.23% (0.9323)
+Token-Level BIO Accuracy: 96.22% (0.9622)
+
+Per-Slot Entity Classification Report (seqeval):
+                            precision    recall  f1-score   support
+
+                     album     0.6000    0.5294    0.5625        17
+                    artist     0.8447    0.9110    0.8766       191
+               best_rating     1.0000    1.0000    1.0000       101
+                      city     0.8849    0.9248    0.9044       133
+     condition_description     0.9815    1.0000    0.9907        53
+     condition_temperature     1.0000    1.0000    1.0000        44
+                   country     0.9101    0.9310    0.9205        87
+                   cuisine     0.8421    0.7619    0.8000        21
+          current_location     0.9697    1.0000    0.9846        32
+               entity_name     0.7647    0.7123    0.7376        73
+                  facility     0.9167    0.9167    0.9167        12
+                     genre     0.6250    0.9091    0.7407        11
+            geographic_poi     0.9615    0.8333    0.8929        30
+             location_name     1.0000    0.9851    0.9925        67
+                movie_name     0.8356    0.8133    0.8243        75
+                movie_type     0.9875    1.0000    0.9937        79
+                music_item     0.9607    0.9828    0.9716       174
+      object_location_type     1.0000    1.0000    1.0000        51
+               object_name     0.8217    0.8323    0.8269       310
+object_part_of_series_type     1.0000    1.0000    1.0000        39
+             object_select     0.9623    1.0000    0.9808       102
+               object_type     0.9692    0.9875    0.9783       319
+    party_size_description     0.9487    0.9737    0.9610        38
+         party_size_number     0.9633    1.0000    0.9813       105
+                  playlist     0.9189    0.8908    0.9047       229
+            playlist_owner     0.9328    0.9911    0.9610       112
+                       poi     0.8333    0.5882    0.6897        17
+               rating_unit     0.9911    1.0000    0.9955       111
+              rating_value     0.9952    1.0000    0.9976       206
+           restaurant_name     0.7179    0.7000    0.7089        40
+           restaurant_type     0.9643    0.9854    0.9747       137
+               served_dish     0.7931    0.8519    0.8214        27
+                   service     1.0000    1.0000    1.0000        93
+                      sort     0.9444    0.9808    0.9623        52
+          spatial_relation     0.9758    0.9837    0.9798       123
+                     state     0.9670    0.9072    0.9362        97
+                 timeRange     0.9528    0.9573    0.9551       211
+                     track     0.5238    0.5789    0.5500        19
+                      year     0.9375    0.9524    0.9449        63
+
+                 micro avg     0.9273    0.9373    0.9323      3701
+                 macro avg     0.9025    0.9070    0.9031      3701
+              weighted avg     0.9276    0.9373    0.9320      3701
+
+
+3. JOINT SENTENCE-LEVEL (FRAME) METRICS
+--------------------------------------------------------------------------------
+Exact Sentence Match Acc : 83.57% (1211/1449)
+(Requires 100% exact match on BOTH intent AND all BIO slot tags per utterance)
+
+4. LATENCY & THROUGHPUT OPERATIONAL METRICS
+--------------------------------------------------------------------------------
+Mean Latency per Query  : 0.91 ms
+Median (p50) Latency    : 0.85 ms
+95th Percentile (p95)   : 1.31 ms
+99th Percentile (p99)   : 1.94 ms
+Model Throughput        : 1096.3 queries/sec
+================================================================================
